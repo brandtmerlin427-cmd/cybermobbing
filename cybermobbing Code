@@ -1,0 +1,684 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KI-Schutz – Sicher in der digitalen Welt</title>
+
+<style>
+:root {
+  --bg:#080d19;
+  --card:#111a2d;
+  --text:#f4f7ff;
+  --muted:#a4b0c5;
+  --blue:#568cff;
+  --cyan:#35d5df;
+  --border:#263650;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  line-height:1.7;
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#0b1221ee;
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+  padding:16px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo {font-size:23px;font-weight:bold}
+.logo span {color:var(--cyan)}
+nav {display:flex;gap:20px;flex-wrap:wrap}
+nav a {color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover {color:var(--cyan)}
+.hero {
+  padding:110px 8%;
+  text-align:center;
+  background:radial-gradient(ellipse at top,#163568 0%,#080d19 65%);
+}
+.tag {
+  display:inline-block;
+  padding:7px 15px;
+  border:1px solid #3978c9;
+  border-radius:30px;
+  color:var(--cyan);
+  margin-bottom:20px;
+}
+h1 {font-size:clamp(38px,7vw,75px);line-height:1.1}
+h1 span {color:var(--cyan)}
+.hero p {
+  max-width:700px;
+  margin:25px auto;
+  color:var(--muted);
+  font-size:18px;
+}
+.btn {
+  display:inline-block;
+  background:linear-gradient(100deg,var(--blue),#28bbc9);
+  color:white;
+  padding:14px 25px;
+  border-radius:10px;
+  text-decoration:none;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px;
+}
+.btn:hover {opacity:.85}
+.btn.secondary {background:#1b2b45;border:1px solid var(--border)}
+section {padding:75px 8%;scroll-margin-top:80px}
+.section-title {font-size:34px;margin-bottom:12px}
+.subtitle {color:var(--muted);margin-bottom:35px}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+.card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:25px;
+  transition:.2s;
+}
+.card:hover {transform:translateY(-5px);border-color:var(--blue)}
+.icon {font-size:32px;margin-bottom:12px}
+.card h3 {margin-bottom:10px}
+.card p {color:var(--muted);font-size:15px}
+.info {
+  background:#142746;
+  border-left:4px solid var(--cyan);
+  padding:22px;
+  border-radius:10px;
+  margin-top:25px;
+}
+.steps {display:grid;gap:15px}
+.step {
+  display:flex;
+  gap:18px;
+  background:var(--card);
+  padding:20px;
+  border-radius:13px;
+  border:1px solid var(--border);
+}
+.number {
+  background:#254e86;
+  width:38px;height:38px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  flex-shrink:0;
+  font-weight:bold;
+}
+.assistant {
+  max-width:850px;
+  margin:auto;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+}
+.assistant-head {
+  padding:20px;
+  background:#172944;
+  display:flex;
+  gap:13px;
+  align-items:center;
+}
+.status {color:#56e5a0;font-size:12px}
+.chat {
+  height:350px;
+  overflow-y:auto;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.message {
+  padding:13px 16px;
+  border-radius:13px;
+  max-width:85%;
+  white-space:pre-wrap;
+  font-size:14px;
+}
+.bot {background:#1c2b43;align-self:flex-start}
+.user {background:#2457a0;align-self:flex-end}
+.chat-input {
+  display:flex;
+  padding:15px;
+  border-top:1px solid var(--border);
+  gap:10px;
+}
+.chat-input input {
+  flex:1;
+  min-width:0;
+  background:#0b1425;
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:white;
+  padding:14px;
+  outline:none;
+}
+.quick {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:0 15px 15px;
+}
+.quick button {
+  background:#1b2c46;
+  color:#b9d8ff;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:8px 12px;
+  cursor:pointer;
+}
+.quiz {
+  max-width:650px;
+  background:var(--card);
+  padding:25px;
+  border-radius:16px;
+  border:1px solid var(--border);
+}
+.answers {display:grid;gap:10px;margin:20px 0}
+.answers button {
+  padding:13px;
+  text-align:left;
+  border:1px solid var(--border);
+  background:#17253b;
+  color:white;
+  border-radius:9px;
+  cursor:pointer;
+}
+.answers button:hover {border-color:var(--cyan)}
+#feedback {margin:15px 0;color:var(--cyan)}
+footer {
+  border-top:1px solid var(--border);
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+}
+footer a {color:var(--cyan)}
+@media(max-width:650px) {
+  header {padding:13px 5%;align-items:flex-start;gap:12px;flex-direction:column}
+  nav {gap:12px}
+  nav a {font-size:12px}
+  .hero {padding:75px 6%}
+  section {padding:55px 6%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">KI<span>.</span>SCHUTZ</div>
+  <nav>
+    <a href="#gefahren">Gefahren</a>
+    <a href="#wissen">Wissen</a>
+    <a href="#hilfe">Hilfe</a>
+    <a href="#assistent">KI-Assistent</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="tag">DEIN WISSEN. DEINE SICHERHEIT.</div>
+  <h1>Wie gefährlich ist <span>KI?</span></h1>
+  <p>
+    Künstliche Intelligenz verändert unsere Welt.
+    Doch neben vielen Möglichkeiten gibt es auch Gefahren.
+    Lerne, wie du dich schützen kannst und wo du Hilfe bekommst.
+  </p>
+  <a class="btn" href="#gefahren">Gefahren entdecken</a>
+  <a class="btn secondary" href="#assistent">Hilfe bekommen</a>
+</div>
+
+<section id="gefahren">
+  <h2 class="section-title">Die Gefahren von KI</h2>
+  <p class="subtitle">
+    KI kann hilfreich sein, aber auch für falsche und schädliche Dinge eingesetzt werden.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🎭</div>
+      <h3>Deepfakes</h3>
+      <p>
+        KI kann Bilder und Videos erstellen, die täuschend echt aussehen.
+        Menschen können dadurch fälschlicherweise dargestellt werden.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🔐</div>
+      <h3>Datenschutz</h3>
+      <p>
+        Persönliche Informationen können missbraucht werden.
+        Deshalb solltest du keine Passwörter oder privaten Daten
+        in unbekannte KI-Dienste eingeben.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💬</div>
+      <h3>Cybermobbing</h3>
+      <p>
+        KI kann dazu missbraucht werden, beleidigende Inhalte,
+        gefälschte Bilder oder falsche Nachrichten über Menschen zu verbreiten.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📰</div>
+      <h3>Fake News</h3>
+      <p>
+        KI kann falsche Nachrichten und erfundene Informationen
+        erstellen. Überprüfe wichtige Aussagen immer.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎣</div>
+      <h3>Betrug</h3>
+      <p>
+        Betrüger können KI für gefälschte Nachrichten,
+        Stimmen oder überzeugende Betrugsversuche verwenden.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h3>Falsche Antworten</h3>
+      <p>
+        KI ist nicht immer richtig. Sie kann Informationen erfinden
+        oder wichtige Zusammenhänge falsch erklären.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="wissen">
+  <h2 class="section-title">Was ist künstliche Intelligenz?</h2>
+  <p class="subtitle">Die Technologie einfach erklärt.</p>
+
+  <div class="card">
+    <p>
+      Künstliche Intelligenz, kurz KI, ist eine Technologie,
+      mit der Computer Aufgaben erledigen können, für die normalerweise
+      menschliche Fähigkeiten benötigt werden.
+    </p>
+    <br>
+    <p>
+      Dazu gehören beispielsweise Texte schreiben, Bilder erkennen,
+      Sprache verstehen, Fragen beantworten und Probleme lösen.
+    </p>
+    <br>
+    <p>
+      KI lernt mithilfe großer Datenmengen und bestimmter Trainingsverfahren.
+      Sie denkt aber nicht wie ein Mensch und hat keine eigenen Gefühle.
+    </p>
+  </div>
+
+  <div class="info">
+    <strong>Wichtig:</strong>
+    Nicht alles, was eine KI sagt oder zeigt, ist wahr.
+    Kontrolliere wichtige Informationen immer mit anderen Quellen.
+  </div>
+</section>
+
+<section id="hilfe">
+  <h2 class="section-title">Was tun, wenn etwas passiert?</h2>
+  <p class="subtitle">
+    Du bist nicht allein. Es gibt Möglichkeiten, dich zu schützen.
+  </p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="number">1</div>
+      <div>
+        <h3>Ruhe bewahren</h3>
+        <p>Du bist nicht schuld daran, wenn jemand KI missbraucht.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="number">2</div>
+      <div>
+        <h3>Beweise sichern</h3>
+        <p>Bewahre Nachrichten und Links auf. Teile problematische Inhalte nicht weiter.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="number">3</div>
+      <div>
+        <h3>Inhalte melden</h3>
+        <p>Melde problematische Beiträge bei der jeweiligen Plattform.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="number">4</div>
+      <div>
+        <h3>Hilfe holen</h3>
+        <p>Sprich mit deinen Eltern, einer Lehrkraft oder einer anderen Vertrauensperson.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="info">
+    <h3>📞 Du brauchst Unterstützung?</h3>
+    <p>
+      Kinder und Jugendliche können sich kostenlos und anonym an die
+      Nummer gegen Kummer wenden.
+    </p>
+    <br>
+    <strong>116 111</strong>
+    <p>Bei unmittelbarer Gefahr: 112.</p>
+    <br>
+    <a class="btn" href="https://www.nummergegenkummer.de/" target="_blank">
+      Hilfe und Informationen
+    </a>
+  </div>
+</section>
+
+<section id="assistent">
+  <h2 class="section-title">Dein KI-Sicherheitsassistent</h2>
+  <p class="subtitle">
+    Stelle eine Frage und erhalte verständliche Tipps zum Thema KI-Sicherheit.
+  </p>
+
+  <div class="assistant">
+    <div class="assistant-head">
+      <div style="font-size:32px">🤖</div>
+      <div>
+        <strong>KI-Sicherheitsassistent</strong>
+        <div class="status">● Online – Hilfsmodus</div>
+      </div>
+    </div>
+
+    <div class="chat" id="chat">
+      <div class="message bot">
+        Hallo! Ich bin dein KI-Sicherheitsassistent.
+
+        Ich helfe dir bei Fragen zu Deepfakes, Betrug,
+        Datenschutz, Cybermobbing und anderen Gefahren.
+
+        Was möchtest du wissen?
+      </div>
+    </div>
+
+    <div class="quick">
+      <button onclick="quick('Jemand verbreitet ein KI-Video von mir.')">KI-Video von mir</button>
+      <button onclick="quick('Was kann ich gegen Cybermobbing tun?')">Cybermobbing</button>
+      <button onclick="quick('Wie erkenne ich einen Deepfake?')">Deepfakes</button>
+      <button onclick="quick('Meine persönlichen Daten wurden veröffentlicht.')">Datenschutz</button>
+    </div>
+
+    <div class="chat-input">
+      <input id="question" placeholder="Schreibe deine Frage..." 
+      onkeydown="if(event.key==='Enter')send()">
+      <button class="btn" onclick="send()">Senden</button>
+    </div>
+  </div>
+
+  <p style="color:var(--muted);font-size:12px;margin-top:15px">
+    Hinweis: Dies ist ein lokaler, regelbasierter Hilfsassistent
+    und keine echte KI. Er ersetzt keine professionelle Beratung.
+    Deine Eingaben werden von diesem Beispielcode nicht gespeichert.
+  </p>
+</section>
+
+<section id="quiz">
+  <h2 class="section-title">Teste dein Wissen!</h2>
+  <p class="subtitle">Wie gut kennst du dich mit KI-Sicherheit aus?</p>
+
+  <div class="quiz">
+    <h3 id="questionQuiz">Was ist ein Deepfake?</h3>
+    <div class="answers" id="answers"></div>
+    <div id="feedback"></div>
+    <button class="btn" onclick="nextQuiz()">Nächste Frage</button>
+    <p style="margin-top:15px;color:var(--muted)" id="score">Punkte: 0</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">5 Regeln für einen sicheren Umgang</h2>
+  <div class="grid">
+    <div class="card">🔒<h3>Privat bleiben</h3><p>Keine Passwörter oder privaten Daten teilen.</p></div>
+    <div class="card">🔍<h3>Überprüfen</h3><p>Informationen aus KI nicht blind glauben.</p></div>
+    <div class="card">🚫<h3>Vorsichtig sein</h3><p>Unbekannte Links nicht einfach öffnen.</p></div>
+    <div class="card">🤝<h3>Hilfe suchen</h3><p>Bei Problemen mit Vertrauenspersonen sprechen.</p></div>
+    <div class="card">📢<h3>Melden</h3><p>Missbrauch bei Plattformen melden.</p></div>
+  </div>
+</section>
+
+<footer>
+  <h3>KI.SCHUTZ</h3>
+  <p>Gemeinsam sicher in der digitalen Welt.</p>
+  <br>
+  <p>Eine Informationswebsite über Chancen und Gefahren künstlicher Intelligenz.</p>
+  <br>
+  <p>Erstellt von Merlin Brandt</p>
+  <p>Made by Merlin Brandt | Mit Unterstützung von KI</p>
+  <p>© 2026 – Alle Rechte vorbehalten.</p>
+</footer>
+
+<script>
+// KI-SICHERHEITSASSISTENT
+const chat = document.getElementById("chat");
+
+function answer(q) {
+  let t = q.toLowerCase();
+
+  if (/video|deepfake|bild von mir|foto von mir/.test(t)) {
+    return `Wenn jemand ein KI-Video oder Bild von dir verbreitet:
+
+1. Bleib ruhig. Du bist nicht schuld.
+2. Sichere den Link und vorhandene Nachrichten.
+3. Melde den Beitrag auf der Plattform.
+4. Bitte eine Vertrauensperson um Hilfe.
+5. Veröffentliche das Material nicht weiter.
+
+Du musst damit nicht alleine umgehen.`;
+
+  } else if (/mobbing|beleidig|hass|droh/.test(t)) {
+    return `Bei Cybermobbing solltest du:
+
+• Nicht auf Provokationen eingehen.
+• Nachrichten und Links sichern.
+• Die Person auf der Plattform melden und blockieren.
+• Mit einer Vertrauensperson sprechen.
+
+Wenn du dich bedroht fühlst, hole dir sofort Unterstützung.`;
+
+  } else if (/datenschutz|daten|passwort|veröffentlicht/.test(t)) {
+    return `Schütze deine persönlichen Daten:
+
+• Teile niemals deine Passwörter.
+• Veröffentliche keine privaten Adressen.
+• Prüfe deine Privatsphäre-Einstellungen.
+• Ändere betroffene Passwörter.
+• Bitte bei veröffentlichten persönlichen Daten eine Vertrauensperson um Hilfe.`;
+
+  } else if (/betrug|geld|fake|link|scam/.test(t)) {
+    return `Achtung vor KI-Betrug!
+
+• Überprüfe den Absender.
+• Klicke nicht auf verdächtige Links.
+• Überweise kein Geld aufgrund einer unbekannten Nachricht.
+• Frage bei Freunden oder Familie über einen bekannten Kontaktweg nach.
+• Melde Betrugsversuche.`;
+
+  } else if (/erkennen|echt|wahr|falsch/.test(t)) {
+    return `So kannst du KI-Inhalte überprüfen:
+
+• Achte auf ungewöhnliche Details.
+• Vergleiche Informationen mit seriösen Quellen.
+• Prüfe, ob andere vertrauenswürdige Medien darüber berichten.
+• Frage die betroffene Person über einen sicheren Kontaktweg.
+
+Ein KI-Bild kann sehr echt aussehen. Deshalb ist genaues Prüfen wichtig.`;
+
+  } else if (/hilfe|angst|allein|passiert|problem/.test(t)) {
+    return `Du musst ein Problem nicht alleine lösen.
+
+Sprich mit deinen Eltern, einer Lehrkraft oder einer anderen Vertrauensperson.
+
+Du kannst dich auch an die Nummer gegen Kummer wenden:
+116 111
+
+Bei unmittelbarer Gefahr: 112.
+
+Möchtest du erzählen, worum es ungefähr geht? Teile bitte keine privaten Daten.`;
+
+  } else if (/ki|künstliche intelligenz|gefährlich/.test(t)) {
+    return `KI ist nicht grundsätzlich gefährlich.
+
+Sie kann beim Lernen, Arbeiten und Forschen helfen.
+Sie kann aber auch für Betrug, Deepfakes und falsche Informationen missbraucht werden.
+
+Wichtig ist ein bewusster und sicherer Umgang.`;
+
+  } else {
+    return `Ich kann dir bei Fragen zu folgenden Themen helfen:
+
+• Deepfakes und KI-Bilder
+• Cybermobbing
+• Datenschutz
+• KI-Betrug
+• Fake News
+• Sicherheit im Internet
+
+Beschreibe dein Problem bitte etwas genauer.
+Gib dabei keine privaten Informationen an.
+
+Bei ernsten Problemen hilft dir auch eine Vertrauensperson.`;
+  }
+}
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function send() {
+  const input = document.getElementById("question");
+  const q = input.value.trim();
+  if (!q) return;
+
+  addMessage(q, "user");
+  input.value = "";
+
+  setTimeout(() => addMessage(answer(q), "bot"), 300);
+}
+
+function quick(q) {
+  document.getElementById("question").value = q;
+  send();
+}
+
+// QUIZ
+const questions = [
+  {
+    q:"Was ist ein Deepfake?",
+    a:["Ein gefälschtes KI-Medium","Ein Computerspiel","Ein Passwort"],
+    c:0
+  },
+  {
+    q:"Solltest du dein Passwort einer KI geben?",
+    a:["Ja, immer","Nein","Nur manchmal"],
+    c:1
+  },
+  {
+    q:"Was machst du bei Cybermobbing?",
+    a:["Weiterverbreiten","Nichts sagen","Beweise sichern und Hilfe holen"],
+    c:2
+  },
+  {
+    q:"Sind alle KI-Antworten richtig?",
+    a:["Ja","Nein","Immer bei Bildern"],
+    c:1
+  },
+  {
+    q:"Wer kann dir bei KI-Problemen helfen?",
+    a:["Vertrauenspersonen","Niemand","Nur das Internet"],
+    c:0
+  }
+];
+
+let current = 0;
+let points = 0;
+let answered = false;
+
+function loadQuiz() {
+  const q = questions[current];
+  document.getElementById("questionQuiz").textContent = q.q;
+  document.getElementById("feedback").textContent = "";
+  answered = false;
+
+  const box = document.getElementById("answers");
+  box.innerHTML = "";
+
+  q.a.forEach((a,i) => {
+    const b = document.createElement("button");
+    b.textContent = a;
+    b.onclick = () => {
+      if(answered) return;
+      answered = true;
+
+      if(i === q.c) {
+        points++;
+        document.getElementById("feedback").textContent = "✓ Richtig! Gut gemacht.";
+      } else {
+        document.getElementById("feedback").textContent =
+          "✗ Leider falsch. Richtige Antwort: " + q.a[q.c];
+      }
+
+      document.getElementById("score").textContent =
+        "Punkte: " + points;
+    };
+    box.appendChild(b);
+  });
+}
+
+function nextQuiz() {
+  if(!answered) {
+    document.getElementById("feedback").textContent =
+      "Bitte wähle zuerst eine Antwort.";
+    return;
+  }
+
+  if(current < questions.length - 1) {
+    current++;
+    loadQuiz();
+  } else {
+    document.getElementById("questionQuiz").textContent =
+      "Quiz abgeschlossen!";
+    document.getElementById("answers").innerHTML = "";
+    document.getElementById("feedback").textContent =
+      "Du hast " + points + " von " + questions.length +
+      " Punkten erreicht!";
+    current = -1;
+    points = 0;
+  }
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>
